@@ -1,0 +1,13 @@
+﻿name: TapticMax
+options:
+bundleIdPrefix: com.test
+targets:
+TapticMax:
+type: application
+platform: iOS
+deploymentTarget: "16.0"
+sources: [Sources]
+settings:
+  base:
+    PRODUCT_BUNDLE_IDENTIFIER: com.test.tapticmax
+    GENERATE_INFOPLIST_FILE: YES
