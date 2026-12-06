@@ -1,35 +1,14 @@
-name: Build Unsigned IPA
-on: [push]
-
-jobs:
-  build:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Install XcodeGen
-        run: brew install xcodegen
-
-      - name: Generate Xcode Project
-        run: xcodegen generate
-
-      - name: Build .app
-        run: |
-          xcodebuild -project TapticMax.xcodeproj \
-            -scheme TapticMax \
-            -configuration Release \
-            -sdk iphoneos \
-            -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO
-
-      - name: Package IPA
-        run: |
-          mkdir -p Payload
-          cp -r build/Build/Products/Release-iphoneos/TapticMax.app Payload/
-          zip -r -y TapticMax.ipa Payload
-
-      - name: Upload IPA
-        uses: actions/upload-artifact@v4
-        with:
-          name: TapticMax-IPA
-          path: TapticMax.ipa
+name: TapticMax
+options:
+  bundleIdPrefix: com.test
+targets:
+  TapticMax:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.test.tapticmax
+        GENERATE_INFOPLIST_FILE: YES
